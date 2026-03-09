@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Budget Tracker</title>
+<link rel="icon" type="image/png" href="budget.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<style>
+body{
+font-family:Arial;
+background:#3eb4c2;
+text-align:center;
+padding:20px;
+}
+
+h2{color:#333}
+
+input{
+padding:8px;
+margin:5px;
+border:1px solid #3c3c3c;
+border-radius:5px;
+}
+
+button{
+padding:8px 12px;
+border:none;
+background:#2352b6;
+color:rgb(0, 0, 0);
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{background:#319fb2}
+
+#list{
+margin-top:20px;
+background:white;
+padding:10px;
+border-radius:8px;
+box-shadow:0 0 5px rgba(0,0,0,.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Budget Tracker</h2>
+
+<form id="f">
+<input id="b" type="number" placeholder="Budget" required>
+<button>Set</button>
+</form>
+
+<input id="n" placeholder="Expense name">
+<input id="c" type="number" placeholder="Cost">
+<button id="add">Add</button>
+
+<div id="list"></div>
+
+<script>
+
+let budget=0, expenses=[];
+
+const b=id("b"), n=id("n"), c=id("c"), list=id("list");
+
+function id(x){return document.getElementById(x)}
+
+function render(){
+
+let total=expenses.reduce((t,e)=>t+e.cost,0),
+rem=budget-total;
+
+list.innerHTML=
+expenses.map((e,i)=>
+`${e.name} ₱${e.cost}
+<button onclick="del(${i})">X</button>`
+).join("<br>")
++
+`<p style="color:${rem>=0?'green':'red'}">
+${rem>=0?'Remaining':'Exceeded'} ₱${Math.abs(rem)}
+</p>`;
+}
+
+function del(i){expenses.splice(i,1);render()}
+
+f.onsubmit=e=>{
+e.preventDefault()
+budget=+b.value
+b.value=""
+render()
+}
+
+add.onclick=()=>{
+if(n.value && c.value){
+expenses.push({name:n.value,cost:+c.value})
+n.value=""
+c.value=""
+render()
+}
+}
+
+</script>
+
+</body>
+</html>
